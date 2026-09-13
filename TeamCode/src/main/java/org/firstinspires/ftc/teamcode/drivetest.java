@@ -37,22 +37,17 @@ public class drivetest extends LinearOpMode {
         kick2 = hardwareMap.get(Servo.class,"kick2");
         out = hardwareMap.get(DcMotor.class, "out");
         out2 = hardwareMap.get(DcMotor.class, "out2");
-        hit = hardwareMap.get(CRServo.class, "hit");
-        arm = hardwareMap.get(Servo.class, "arm");
+
+        leftFrontDrive.setDirection(DcMotor.Direction.REVERSE);
+        leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
+        rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
+        rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
 
 
 
         waitForStart();
         while (opModeIsActive()) {
-            if(gamepad2.left_trigger>1){
-                hit.setPower(1);
-            }else{hit.setPower(0);}
-            if(gamepad2.left_bumper){
-                arm.setPosition(90);
-            }
-            if(gamepad2.right_bumper){
-                arm.setPosition(0);
-            }
+
             in.setPower(gamepad2.left_stick_y);
             if(gamepad2.a){
                 kick.setPosition(90);
@@ -79,7 +74,6 @@ public class drivetest extends LinearOpMode {
             strafe = -gamepad1.left_stick_x;
             turn   = -gamepad1.right_stick_x/2;
             telemetry.addData("Manual","Drive %5.2f, Strafe %5.2f, Turn %5.2f ", drive, strafe, turn);
-            telemetry.addData("intake power:", in.getPower());
             moveRobot(drive, strafe, turn);
         }
 
