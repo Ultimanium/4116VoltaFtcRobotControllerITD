@@ -20,6 +20,8 @@ public class drivetest extends LinearOpMode {
     private Servo kick2 = null;
     private DcMotor out = null;
     private DcMotor out2 = null;
+    private Servo arm = null;
+    private CRServo hit = null;
 
     @Override
     public void runOpMode() {
@@ -35,10 +37,22 @@ public class drivetest extends LinearOpMode {
         kick2 = hardwareMap.get(Servo.class,"kick2");
         out = hardwareMap.get(DcMotor.class, "out");
         out2 = hardwareMap.get(DcMotor.class, "out2");
+        hit = hardwareMap.get(CRServo.class, "hit");
+        arm = hardwareMap.get(Servo.class, "arm");
+
+
 
         waitForStart();
         while (opModeIsActive()) {
-
+            if(gamepad2.left_trigger){
+                hit.setPower(1);
+            }else{hit.setPower(0);}
+            if(gamepad2.left_bumper){
+                arm.setPosition(90);
+            }
+            if(gamepad2.right_bumper){
+                arm.setPosition(0);
+            }
             in.setPower(gamepad2.left_stick_y);
             if(gamepad2.a){
                 kick.setPosition(90);
