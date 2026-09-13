@@ -44,7 +44,7 @@ public class drivetest extends LinearOpMode {
 
         waitForStart();
         while (opModeIsActive()) {
-            if(gamepad2.left_trigger){
+            if(gamepad2.left_trigger>1){
                 hit.setPower(1);
             }else{hit.setPower(0);}
             if(gamepad2.left_bumper){
