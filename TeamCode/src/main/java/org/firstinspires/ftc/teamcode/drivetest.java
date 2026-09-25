@@ -5,6 +5,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.Servo;
 
 
@@ -48,13 +50,8 @@ public class drivetest extends LinearOpMode {
         waitForStart();
         while (opModeIsActive()) {
 
-            in.setPower(gamepad2.left_stick_y);
-            if(gamepad2.a){
-                kick.setPosition(90);
-            }
-            if(gamepad2.b){
-                kick.setPosition(0);
-            }
+            in.setPower(1);
+
             if(gamepad2.dpad_up){
                 out.setPower(1);
                 out2.setPower(-1);
@@ -63,14 +60,11 @@ public class drivetest extends LinearOpMode {
                 out.setPower(0);
                 out2.setPower(0);
             }
-            if(gamepad2.x){
-            kick2.setPosition(90);
-            }
-            if(gamepad2.y){
-                kick2.setPosition(0);
-            }
 
-            drive  = -gamepad1.left_stick_y;
+            kick2.setPosition(gamepad2.right_stick_y*90);
+            kick.setPosition(-gamepad2.left_stick_x*110);
+
+            drive  = gamepad1.left_stick_y;
             strafe = -gamepad1.left_stick_x;
             turn   = -gamepad1.right_stick_x/2;
             telemetry.addData("Manual","Drive %5.2f, Strafe %5.2f, Turn %5.2f ", drive, strafe, turn);
