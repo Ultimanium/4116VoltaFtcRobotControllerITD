@@ -17,53 +17,24 @@ public class drivetest extends LinearOpMode {
     private DcMotor rightFrontDrive  = null;  //  Used to control the right front drive wheel
     private DcMotor leftBackDrive    = null;  //  Used to control the left back drive wheel
     private DcMotor rightBackDrive   = null;
-    private DcMotor in = null;
-    private Servo kick = null;
-    private Servo kick2 = null;
-    private DcMotor out = null;
-    private DcMotor out2 = null;
-    private Servo arm = null;
-    private CRServo hit = null;
+    private DcMotor intake = null;
 
     @Override
     public void runOpMode() {
         double drive = 0;
         double strafe = 0;
         double turn = 0;
-        leftFrontDrive  = hardwareMap.get(DcMotor.class, "lf");
-        rightFrontDrive = hardwareMap.get(DcMotor.class, "rf");
-        leftBackDrive  = hardwareMap.get(DcMotor.class, "lb");
-        rightBackDrive = hardwareMap.get(DcMotor.class, "rb");
-        in = hardwareMap.get(DcMotor.class, "in");
-        kick = hardwareMap.get(Servo.class,"kick");
-        kick2 = hardwareMap.get(Servo.class,"kick2");
-        out = hardwareMap.get(DcMotor.class, "out");
-        out2 = hardwareMap.get(DcMotor.class, "out2");
-
-        leftFrontDrive.setDirection(DcMotor.Direction.REVERSE);
-        leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
-        rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
-        rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
+        leftFrontDrive = hardwareMap.get(DcMotor.class, "lf");
 
 
 
         waitForStart();
         while (opModeIsActive()) {
 
-            in.setPower(1);
 
-            if(gamepad2.dpad_up){
-                out.setPower(1);
-                out2.setPower(-1);
+            if(){
+
             }
-            if(gamepad2.dpad_down){
-                out.setPower(0);
-                out2.setPower(0);
-            }
-
-            kick2.setPosition(gamepad2.right_stick_y*90);
-            kick.setPosition(-gamepad2.left_stick_x*110);
-
             drive  = gamepad1.left_stick_y;
             strafe = -gamepad1.left_stick_x;
             turn   = -gamepad1.right_stick_x/2;
