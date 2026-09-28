@@ -17,6 +17,10 @@ public class HangTest extends LinearOpMode {
     private DcMotor rightFrontDrive  = null;  //  Used to control the right front drive wheel
     private DcMotor leftBackDrive    = null;  //  Used to control the left back drive wheel
     private DcMotor rightBackDrive   = null;
+    private DcMotor intake = null;
+    private DcMotor outtake = null;
+    private boolean a = false;
+
 
 
     @Override
@@ -28,6 +32,8 @@ public class HangTest extends LinearOpMode {
         rightFrontDrive = hardwareMap.get(DcMotor.class, "rf");
         leftBackDrive  = hardwareMap.get(DcMotor.class, "lb");
         rightBackDrive = hardwareMap.get(DcMotor.class, "rb");
+        intake  = hardwareMap.get(DcMotor.class, "in");
+        outtake = hardwareMap.get(DcMotor.class, "out");
 
 
         leftFrontDrive.setDirection(DcMotor.Direction.REVERSE);
@@ -40,6 +46,21 @@ public class HangTest extends LinearOpMode {
         waitForStart();
         while (opModeIsActive()) {
 
+            intake.setPower(gamepad2.left_stick_y);
+
+            if(gamepad2.a){
+                a = true;
+            }
+             if(gamepad2.b){
+                 a = false;
+             }
+
+
+            if(a == true){
+                outtake.setPower(1);
+            }else{
+                outtake.setPower(0);
+            }
 
 
             drive  = gamepad1.left_stick_y;
