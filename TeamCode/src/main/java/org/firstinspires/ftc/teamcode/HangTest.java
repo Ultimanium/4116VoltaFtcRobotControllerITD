@@ -19,8 +19,11 @@ public class HangTest extends LinearOpMode {
     private DcMotor rightBackDrive   = null;
     private DcMotor intake = null;
     private DcMotor outtake = null;
-    private boolean a = false;
+    private Servo l = null;
+    private Servo l2 = null;
 
+
+    private boolean a = false;
 
 
     @Override
@@ -34,6 +37,8 @@ public class HangTest extends LinearOpMode {
         rightBackDrive = hardwareMap.get(DcMotor.class, "rb");
         intake  = hardwareMap.get(DcMotor.class, "in");
         outtake = hardwareMap.get(DcMotor.class, "out");
+        l = hardwareMap.get(Servo.class, "l");
+        l2 = hardwareMap.get(Servo.class, "l2");
 
 
         leftFrontDrive.setDirection(DcMotor.Direction.REVERSE);
@@ -61,6 +66,10 @@ public class HangTest extends LinearOpMode {
             }else{
                 outtake.setPower(0);
             }
+            l.setPosition(150*Math.abs(gamepad2.left_stick_y));
+            l2.setPosition(gamepad2.right_trigger*70);
+
+
 
 
             drive  = gamepad1.left_stick_y;
