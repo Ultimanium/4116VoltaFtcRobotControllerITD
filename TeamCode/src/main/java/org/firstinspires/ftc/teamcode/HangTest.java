@@ -20,7 +20,6 @@ public class HangTest extends LinearOpMode {
     private DcMotor intake = null;
     private DcMotor outtake = null;
     private Servo l = null;
-    private Servo l2 = null;
     private Servo oa = null;
 
 
@@ -39,7 +38,6 @@ public class HangTest extends LinearOpMode {
         intake  = hardwareMap.get(DcMotor.class, "in");
         outtake = hardwareMap.get(DcMotor.class, "out");
         l = hardwareMap.get(Servo.class, "l");
-        l2 = hardwareMap.get(Servo.class, "l2");
         oa = hardwareMap.get(Servo.class, "oa");
 
 
@@ -69,7 +67,6 @@ public class HangTest extends LinearOpMode {
                 outtake.setPower(0);
             }
             l.setPosition(150*Math.abs(gamepad2.left_stick_y));
-            l2.setPosition(gamepad2.right_trigger*70);
 
             if(gamepad2.dpad_up){
                 oa.setPosition(40);
