@@ -87,8 +87,8 @@ public class HangTest extends LinearOpMode {
 
 
             drive  = gamepad1.left_stick_x;
-            strafe = -gamepad1.left_stick_y;
-            turn   = -gamepad1.right_stick_x/2;
+            strafe = gamepad1.left_stick_y;
+            turn   = gamepad1.right_stick_x/2;
             telemetry.addData("Manual","Drive %5.2f, Strafe %5.2f, Turn %5.2f ", drive, strafe, turn);
             moveRobot(drive, strafe, turn);
         }
