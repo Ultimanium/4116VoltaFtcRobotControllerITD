@@ -23,7 +23,10 @@ public class HangTest extends LinearOpMode {
     private Servo oa = null;
 
 
+
     private boolean a = false;
+    private boolean b = false;
+
 
 
     @Override
@@ -41,10 +44,11 @@ public class HangTest extends LinearOpMode {
         oa = hardwareMap.get(Servo.class, "oa");
 
 
-        leftFrontDrive.setDirection(DcMotor.Direction.REVERSE);
-        leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
-        rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
-        rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
+
+        leftFrontDrive.setDirection(DcMotor.Direction.FORWARD);
+        leftBackDrive.setDirection(DcMotor.Direction.FORWARD);
+        rightFrontDrive.setDirection(DcMotor.Direction.REVERSE);
+        rightBackDrive.setDirection(DcMotor.Direction.REVERSE);
 
 
 
@@ -59,24 +63,31 @@ public class HangTest extends LinearOpMode {
              if(gamepad2.b){
                  a = false;
              }
+            if(gamepad2.x){
+                b = true;
+            }
+            if(gamepad2.y){
+                b = false;
+            }
 
 
-            if(a == true){
-                outtake.setPower(1);
+            if(b == true){
+                oa.setPosition(0.05);
             }else{
-                outtake.setPower(0);
-            }
-            l.setPosition(150*Math.abs(gamepad2.left_stick_y));
-
-            if(gamepad2.dpad_up){
-                oa.setPosition(40);
-            }
-            if(gamepad2.dpad_down){
                 oa.setPosition(0);
             }
 
-            drive  = gamepad1.left_stick_y;
-            strafe = -gamepad1.left_stick_x;
+            if(a == true){
+                outtake.setPower(-0.5);
+            }else{
+                outtake.setPower(0);
+            }
+            l.setPosition(0.06 - (0.06*Math.abs(gamepad2.right_stick_y)));
+
+
+
+            drive  = gamepad1.left_stick_x;
+            strafe = -gamepad1.left_stick_y;
             turn   = -gamepad1.right_stick_x/2;
             telemetry.addData("Manual","Drive %5.2f, Strafe %5.2f, Turn %5.2f ", drive, strafe, turn);
             moveRobot(drive, strafe, turn);
