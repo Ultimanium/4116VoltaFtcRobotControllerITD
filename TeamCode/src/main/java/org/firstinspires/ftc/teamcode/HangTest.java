@@ -21,6 +21,7 @@ public class HangTest extends LinearOpMode {
     private DcMotor outtake = null;
     private Servo l = null;
     private Servo oa = null;
+    private Servo oa2 = null;
 
 
 
@@ -42,6 +43,8 @@ public class HangTest extends LinearOpMode {
         outtake = hardwareMap.get(DcMotor.class, "out");
         l = hardwareMap.get(Servo.class, "l");
         oa = hardwareMap.get(Servo.class, "oa");
+        oa2 = hardwareMap.get(Servo.class, "oa2");
+
 
 
 
@@ -73,21 +76,23 @@ public class HangTest extends LinearOpMode {
 
             if(b == true){
                 oa.setPosition(0.05);
+                oa2.setPosition(0);
             }else{
                 oa.setPosition(0);
+                oa2.setPosition(0.05);
             }
 
             if(a == true){
-                outtake.setPower(-0.5);
+                outtake.setPower(-0.75);
             }else{
                 outtake.setPower(0);
             }
-            l.setPosition(0.06 - (0.06*Math.abs(gamepad2.right_stick_y)));
+            l.setPosition(0.070 - (0.070*Math.abs(gamepad2.right_stick_y)));
 
 
 
-            drive  = gamepad1.left_stick_x;
-            strafe = gamepad1.left_stick_y;
+            drive  = -gamepad1.left_stick_x;
+            strafe = -gamepad1.left_stick_y;
             turn   = gamepad1.right_stick_x/2;
             telemetry.addData("Manual","Drive %5.2f, Strafe %5.2f, Turn %5.2f ", drive, strafe, turn);
             moveRobot(drive, strafe, turn);

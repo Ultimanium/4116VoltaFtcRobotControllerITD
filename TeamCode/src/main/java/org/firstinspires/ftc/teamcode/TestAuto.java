@@ -48,22 +48,16 @@ public void runOpMode() {
         rf = hardwareMap.get(DcMotor.class, "rf");
         lb  = hardwareMap.get(DcMotor.class, "lb");
         rb = hardwareMap.get(DcMotor.class, "rb");
-        lf.setDirection(DcMotor.Direction.REVERSE);
-        lb.setDirection(DcMotor.Direction.REVERSE);
-        rf.setDirection(DcMotor.Direction.FORWARD);
-        rb.setDirection(DcMotor.Direction.FORWARD);
+        lf.setDirection(DcMotor.Direction.FORWARD);
+        lb.setDirection(DcMotor.Direction.FORWARD);
+        rf.setDirection(DcMotor.Direction.REVERSE);
+        rb.setDirection(DcMotor.Direction.REVERSE);
 
         waitForStart();
         while(runtime.milliseconds()<2000&&test==0) {
             moveRobot(1, 0, 0);
         }
-        if(runtime.milliseconds()>2000&& test==0){
-            test=1;
-            runtime.reset();
-        }
-        while(runtime.milliseconds()<1000&&test==1) {
-            moveRobot(0, 1, 0);
-        }
+
 
 
     }
