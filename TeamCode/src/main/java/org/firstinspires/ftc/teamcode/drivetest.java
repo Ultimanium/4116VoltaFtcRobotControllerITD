@@ -32,12 +32,10 @@ public class drivetest extends LinearOpMode {
         while (opModeIsActive()) {
 
 
-            if(){
 
-            }
             drive  = gamepad1.left_stick_y;
             strafe = -gamepad1.left_stick_x;
-            turn   = -gamepad1.right_stick_x/2;
+            turn   = -gamepad1.right_stick_x;
             telemetry.addData("Manual","Drive %5.2f, Strafe %5.2f, Turn %5.2f ", drive, strafe, turn);
             moveRobot(drive, strafe, turn);
         }
