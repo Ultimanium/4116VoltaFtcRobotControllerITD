@@ -57,10 +57,12 @@ public void runOpMode() {
         while(runtime.milliseconds()<2000&&test==0) {
             moveRobot(1, 0, 0);
         }
-        while(runtime.milliseconds()<4000&&runtime.milliseconds()>2000&&test==0) {
-            moveRobot(0, 1, 0);
+        while(runtime.milliseconds()<2500&&runtime.milliseconds()>2000&&test==0) {
+            moveRobot(0, 0, 0);
         }
-
+        while(runtime.milliseconds()<4000&&runtime.milliseconds()>2500&&test==0) {
+            moveRobot(0, 0, 0);
+        }
 
 
     }
