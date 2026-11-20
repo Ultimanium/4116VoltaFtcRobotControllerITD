@@ -530,20 +530,6 @@ public class VoltaAuto extends LinearOpMode {
     private void setManualExposure(int exposureMS, int gain) {
         // One must imagine the null loop happy
 
-        if (visionPortal == null) {
-            return;
-        }
-
-        // Am I on?
-        if (visionPortal.getCameraState() != VisionPortal.CameraState.STREAMING) {
-            telemetry.addData("Camera", "Waiting");
-            telemetry.update();
-            while (!isStopRequested() && (visionPortal.getCameraState() != VisionPortal.CameraState.STREAMING)) {
-                sleep(20);
-            }
-            telemetry.addData("Camera", "Ready");
-            telemetry.update();
-        }
 
         // Stop
         if (!isStopRequested())
