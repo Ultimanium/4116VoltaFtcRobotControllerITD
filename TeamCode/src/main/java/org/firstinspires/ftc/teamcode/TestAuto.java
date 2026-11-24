@@ -55,7 +55,7 @@ public void runOpMode() {
 
         waitForStart();
         while(runtime.milliseconds()<2000&&test==0) {
-            moveRobot(1, 0, 0);
+            moveRobot(0.4, 0, 0);
         }
         while(runtime.milliseconds()<2500&&runtime.milliseconds()>2000&&test==0) {
             moveRobot(0, 0, 0);
