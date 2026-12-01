@@ -23,6 +23,8 @@ public class HangTest extends LinearOpMode {
 
     private Servo oa = null;
     private Servo oa2 = null;
+    private Servo l1 = null;
+    private Servo l2 = null;
 
 
 
@@ -45,6 +47,8 @@ public class HangTest extends LinearOpMode {
         oa = hardwareMap.get(Servo.class, "oa");
         oa2 = hardwareMap.get(Servo.class, "oa2");
         t = hardwareMap.get(DcMotor.class, "t");
+        l1 = hardwareMap.get(Servo.class, "l2");
+        l2 = hardwareMap.get(Servo.class, "l2");
 
 
 
@@ -59,12 +63,21 @@ public class HangTest extends LinearOpMode {
         rightFrontDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        t.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
 
         waitForStart();
         while (opModeIsActive()) {
 
             intake.setPower(gamepad2.left_stick_y);
-
+            if(gamepad2.dpad_up){
+              l1.setPosition(0.2);
+              l2.setPosition(0.2);
+            }
+            if(gamepad2.dpad_down){
+                l1.setPosition(0);
+                l2.setPosition(0);
+            }
             if(gamepad2.a){
                 a = true;
             }
