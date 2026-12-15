@@ -72,8 +72,8 @@ public class HangTest extends LinearOpMode {
 
             intake.setPower(gamepad2.left_stick_y);
             if(gamepad2.dpad_up){
-              l1.setPosition(0.30);
-              l2.setPosition(0.30);
+              l1.setPosition(0.50);
+              l2.setPosition(0.50);
             }
             if(gamepad2.dpad_down){
                 l1.setPosition(0.8);
