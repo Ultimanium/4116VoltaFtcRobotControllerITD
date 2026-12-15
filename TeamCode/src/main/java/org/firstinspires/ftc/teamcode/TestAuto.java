@@ -54,15 +54,11 @@ public void runOpMode() {
         rb.setDirection(DcMotor.Direction.REVERSE);
 
         waitForStart();
-        while(runtime.milliseconds()<2000&&test==0) {
-            moveRobot(0.4, 0, 0);
+        runtime.reset();
+        while(runtime.milliseconds()<10000) {
+            moveRobot(-0.3, -1, 0);
         }
-        while(runtime.milliseconds()<2500&&runtime.milliseconds()>2000&&test==0) {
-            moveRobot(0, 0, 0);
-        }
-        while(runtime.milliseconds()<4000&&runtime.milliseconds()>2500&&test==0) {
-            moveRobot(0, 0, 0);
-        }
+
 
 
     }

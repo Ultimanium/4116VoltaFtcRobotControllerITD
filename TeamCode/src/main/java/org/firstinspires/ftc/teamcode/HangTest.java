@@ -19,10 +19,10 @@ public class HangTest extends LinearOpMode {
     private DcMotor rightBackDrive   = null;
     private DcMotor intake = null;
     private DcMotor outtake = null;
+    private DcMotor o2 = null;
     private DcMotor t = null;
 
-    private Servo oa = null;
-    private Servo oa2 = null;
+
     private Servo l1 = null;
     private Servo l2 = null;
 
@@ -30,6 +30,7 @@ public class HangTest extends LinearOpMode {
 
     private boolean a = false;
     private boolean b = false;
+    private double c = 0.75;
 
 
 
@@ -44,10 +45,10 @@ public class HangTest extends LinearOpMode {
         rightBackDrive = hardwareMap.get(DcMotor.class, "rb");
         intake  = hardwareMap.get(DcMotor.class, "in");
         outtake = hardwareMap.get(DcMotor.class, "out");
-        oa = hardwareMap.get(Servo.class, "oa");
-        oa2 = hardwareMap.get(Servo.class, "oa2");
+        o2 = hardwareMap.get(DcMotor.class, "out2");
+
         t = hardwareMap.get(DcMotor.class, "t");
-        l1 = hardwareMap.get(Servo.class, "l2");
+        l1 = hardwareMap.get(Servo.class, "l1");
         l2 = hardwareMap.get(Servo.class, "l2");
 
 
@@ -60,7 +61,7 @@ public class HangTest extends LinearOpMode {
         leftFrontDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rightFrontDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         leftBackDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        rightFrontDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        rightBackDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         t.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -71,12 +72,12 @@ public class HangTest extends LinearOpMode {
 
             intake.setPower(gamepad2.left_stick_y);
             if(gamepad2.dpad_up){
-              l1.setPosition(0.2);
-              l2.setPosition(0.2);
+              l1.setPosition(0.30);
+              l2.setPosition(0.30);
             }
             if(gamepad2.dpad_down){
-                l1.setPosition(0);
-                l2.setPosition(0);
+                l1.setPosition(0.8);
+                l2.setPosition(0.8);
             }
             if(gamepad2.a){
                 a = true;
@@ -92,26 +93,28 @@ public class HangTest extends LinearOpMode {
             }
 
 
-            if(b == true){
-                oa.setPosition(0.05);
-                oa2.setPosition(0);
-            }else{
-                oa.setPosition(0);
-                oa2.setPosition(0.05);
-            }
+
 
             if(a == true){
-                outtake.setPower(0.75);
+                outtake.setPower(c);
             }else{
                 outtake.setPower(0);
             }
-            t.setPower(gamepad2.left_trigger);
+            o2.setPower(outtake.getPower());
+            if(gamepad1.dpad_up){
+                c+=0.01;
+            }
+            if(gamepad1.dpad_down){
+                c-=0.01;
+            }
+            t.setPower(gamepad2.left_trigger - gamepad2.right_trigger);
 
 
-            drive  = -gamepad1.left_stick_x;
-            strafe = -gamepad1.left_stick_y;
+            drive  = +gamepad1.left_stick_y;
+            strafe = gamepad1.left_stick_x;
             turn   = gamepad1.right_stick_x/2;
-            telemetry.addData("Manual","Drive %5.2f, Strafe %5.2f, Turn %5.2f ", drive, strafe, turn);
+            telemetry.addData("outtake %", c);
+            telemetry.update();
             moveRobot(drive, strafe, turn);
         }
 
