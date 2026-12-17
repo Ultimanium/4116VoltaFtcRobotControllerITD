@@ -5,9 +5,12 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
+
 
 
 @TeleOp(name="30hrtest", group="Linear OpMode")
@@ -18,8 +21,8 @@ public class HangTest extends LinearOpMode {
     private DcMotor leftBackDrive    = null;  //  Used to control the left back drive wheel
     private DcMotor rightBackDrive   = null;
     private DcMotor intake = null;
-    private DcMotor outtake = null;
-    private DcMotor o2 = null;
+    private DcMotorEx outtake = null;
+    private DcMotorEx o2 = null;
     private DcMotor t = null;
 
 
@@ -44,8 +47,8 @@ public class HangTest extends LinearOpMode {
         leftBackDrive  = hardwareMap.get(DcMotor.class, "lb");
         rightBackDrive = hardwareMap.get(DcMotor.class, "rb");
         intake  = hardwareMap.get(DcMotor.class, "in");
-        outtake = hardwareMap.get(DcMotor.class, "out");
-        o2 = hardwareMap.get(DcMotor.class, "out2");
+        outtake = hardwareMap.get(DcMotorEx.class, "out");
+        o2 = hardwareMap.get(DcMotorEx.class, "out2");
 
         t = hardwareMap.get(DcMotor.class, "t");
         l1 = hardwareMap.get(Servo.class, "l1");
@@ -65,6 +68,9 @@ public class HangTest extends LinearOpMode {
 
         intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         t.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+        outtake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        o2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
 
         waitForStart();
@@ -92,6 +98,13 @@ public class HangTest extends LinearOpMode {
                 b = false;
             }
 
+            outtake.setVelocity(1000);
+            o2.setVelocity(1000);
+
+            PIDFCoefficients test2 = new PIDFCoefficients(35, 0, 0.1, 11.9);
+            outtake.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,test2);
+            PIDFCoefficients test1 = new PIDFCoefficients(35, 0, 0.1, 11.9);
+            o2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,test1);
 
 
 
