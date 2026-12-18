@@ -123,6 +123,7 @@ public class HangTest extends LinearOpMode {
             }
             t.setPower(gamepad2.left_trigger - gamepad2.right_trigger);
 
+            d.setPosition(0.3+0.5*(gamepad2.left_trigger));
 
             drive  = +gamepad1.left_stick_y;
             strafe = gamepad1.left_stick_x;
