@@ -35,28 +35,64 @@ import org.firstinspires.ftc.teamcode.trajectorysequence.TrajectorySequence;
 @Autonomous(name="Voltacular test", group="Autonomous", preselectTeleOp = "VoltacularOp")
 
 public class TestAuto extends LinearOpMode  {
-    private DcMotor lf = null;
-    private DcMotor rf = null;
-    private DcMotor lb = null;
-    private DcMotor rb = null;
+
     private ElapsedTime runtime = new ElapsedTime();
-    double test = 0;
+    private DcMotor leftFrontDrive   = null;  //  Used to control the left front drive wheel
+    private DcMotor rightFrontDrive  = null;  //  Used to control the right front drive wheel
+    private DcMotor leftBackDrive    = null;  //  Used to control the left back drive wheel
+    private DcMotor rightBackDrive   = null;
+    private DcMotor intake = null;
+    private DcMotorEx outtake = null;
+    private DcMotorEx o2 = null;
+    private DcMotor t = null;
+
+    private Servo d = null;
+    private Servo l1 = null;
+    private Servo l2 = null;
+
 
     @Override
 public void runOpMode() {
-        lf  = hardwareMap.get(DcMotor.class, "lf");
-        rf = hardwareMap.get(DcMotor.class, "rf");
-        lb  = hardwareMap.get(DcMotor.class, "lb");
-        rb = hardwareMap.get(DcMotor.class, "rb");
-        lf.setDirection(DcMotor.Direction.FORWARD);
-        lb.setDirection(DcMotor.Direction.FORWARD);
-        rf.setDirection(DcMotor.Direction.REVERSE);
-        rb.setDirection(DcMotor.Direction.REVERSE);
+        leftFrontDrive  = hardwareMap.get(DcMotor.class, "lf");
+        rightFrontDrive = hardwareMap.get(DcMotor.class, "rf");
+        leftBackDrive  = hardwareMap.get(DcMotor.class, "lb");
+        rightBackDrive = hardwareMap.get(DcMotor.class, "rb");
+        intake  = hardwareMap.get(DcMotor.class, "in");
+        outtake = hardwareMap.get(DcMotorEx.class, "out");
+        o2 = hardwareMap.get(DcMotorEx.class, "out2");
+        t = hardwareMap.get(DcMotor.class, "t");
+
+        l1 = hardwareMap.get(Servo.class, "l1");
+        l2 = hardwareMap.get(Servo.class, "l2");
+        d = hardwareMap.get(Servo.class, "d");
+
+
+
+
+        leftFrontDrive.setDirection(DcMotor.Direction.FORWARD);
+        leftBackDrive.setDirection(DcMotor.Direction.FORWARD);
+        rightFrontDrive.setDirection(DcMotor.Direction.REVERSE);
+        rightBackDrive.setDirection(DcMotor.Direction.REVERSE);
+        leftFrontDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        rightFrontDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        leftBackDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        rightBackDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+        intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        t.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         waitForStart();
-        runtime.reset();
         while(runtime.milliseconds()<10000) {
-            moveRobot(-0.3, -1, 0);
+            d.setPosition(0.3);
+            outtake.setVelocity(1000);
+            o2.setVelocity(1000);
+
+            PIDFCoefficients test2 = new PIDFCoefficients(35, 0, 0.1, 11.9);
+            outtake.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,test2);
+            PIDFCoefficients test1 = new PIDFCoefficients(35, 0, 0.1, 11.9);
+            o2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,test1);
+
+            t.setPower(0.3);
         }
 
 
@@ -81,10 +117,10 @@ public void runOpMode() {
             rightBackPower /= max;
         }
         // Send powers to the wheels.
-        lf.setPower(leftFrontPower/4);
-        rf.setPower(rightFrontPower/4);
-        lb.setPower(leftBackPower/4);
-        rb.setPower(rightBackPower/4);
+        leftFrontDrive.setPower(leftFrontPower/4);
+        rightFrontDrive.setPower(rightFrontPower/4);
+        leftBackDrive.setPower(leftBackPower/4);
+        rightBackDrive.setPower(rightBackPower/4);
     }
 
 }
